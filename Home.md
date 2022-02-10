@@ -1,41 +1,10 @@
 # Advanced Usage
 
-## Diff Custom Tool
+The `Analyze` menu offers different tools to help you to understand the
+differences between the app bundles.
 
-You can run existing tools or scripts to help you identify the
-differences between the two app bundles.
+## Analyzers List
 
-First select the files to compare. The selected line must have
-two files to be compared.
-
-![screenshot 1](dct1.png)
-
-Next press `CTRL+T` to show the analyzer dialog.
-
-Type the name of the tool (e.g. `otool`, `nm`, `strings`) inside
-`Tool Executable` and the optional arguments inside `Arguments`.
-
-By default the output is sorted alphabetically. You can disable
-this by unchecking the `Sort` checkbox.
-
-![screenshot 2](dct2.png)
-
-Select (or click) on `Open...` to run the tool, on both files,
-then run `diff -u` on their respective output. The application
-associated with `.diff` will be opened with the result.
-
-Alternatively you can select `Gist...` which will also run the
-tool and then create a private gist and open your default web
-browser to display it.
-
-### Examples
-
-* See the differences between the strings embedded in both files with
-`strings`, no argument, and sorting the output files.
-
-* See the differences between the linked libraries of both files with
-`otool`, `-L` for argument and sorting the output files.
-
-* See the differences between the global (exported) symbols of both files
-with `nm`, `-g` for arguments. Sorting is not required since the tool
-already output the symbols alphabetically.
+* `SHIFT+T` [Diff Custom Tool Output](DiffCustomToolOutput)
+* `SHIFT+I` [Identify All Files`](Identify)
+* `SHIFT+J` [Identify Selected File`](Identify)
