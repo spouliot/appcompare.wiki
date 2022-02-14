@@ -9,7 +9,7 @@ two files to be compared.
 Next press `SHIFT+T` to show the analyzer dialog.
 
 Type the name of the tool (e.g. `otool`, `nm`, `strings`) inside
-`Tool Executable` and the optional arguments inside `Arguments`.
+`Tool Executable` and the arguments inside `Arguments`.
 
 By default the output is sorted alphabetically. You can disable
 this by unchecking the `Sort` checkbox.
@@ -26,18 +26,21 @@ browser to display it.
 
 ## Examples
 
-| File Type              | Tool                      | Arguments  | Sorted | Description                          |
-|------------------------|---------------------------|------------|--------|--------------------------------------|
-| MachO executable       | `otool`                   | `-L`       | yes    | List linked libraries and frameworks |
-| MachO / ELF executable | `nm`                      | `-g`       | yes    | List global (exported) symbols       |
-| .net assemblies        | `ilspycmd`                |            | no     | Decompile (to C#) .net assemblies    |
-| .net assemblies        | `ilspycmd`                | `-il`      | no     | Disassemble .net assemblies          |
-| Text                   | `cat`                     |            | no     | Display the contents of text file    |
-| `.plist` (binary)      | `/usr/libexec/PlistBuddy` | `-c print` | no     | Display the contents of binary plist |
-| Any Binary             | `strings`                 |            | yes    | List strings found inside the file   |
-| Any Binary             | `xxd`                     |            | no     | Display the contents of binary file  |
+| File Type              | Tool                      | Arguments                     | Sorted | Description                          |
+|------------------------|---------------------------|-------------------------------|--------|--------------------------------------|
+| MachO executable       | `otool`                   | `-L {file}`                   | yes    | List linked libraries and frameworks |
+| MachO / ELF executable | `nm`                      | `-g {file}`                   | yes    | List global (exported) symbols       |
+| .net assemblies        | `cilout`                  | `assembly {file} references`  | no     | Decompile (to C#) .net assemblies    |
+| .net assemblies        | `cilout`                  | `assembly {file} definitions` | no     | Disassemble .net assemblies          |
+| .net assemblies        | `ilspycmd`                | `{file}`                      | no     | Decompile (to C#) .net assemblies    |
+| .net assemblies        | `ilspycmd`                | `-il {file}`                  | no     | Disassemble .net assemblies          |
+| Text                   | `cat`                     | `{file}`                      | no     | Display the contents of text file    |
+| `.plist` (binary)      | `/usr/libexec/PlistBuddy` | `-c print {file}`             | no     | Display the contents of binary plist |
+| Any Binary             | `strings`                 | `{file}`                      | yes    | List strings found inside the file   |
+| Any Binary             | `xxd`                     | `{file}`                      | no     | Display the contents of binary file  |
 
 Notes:
+* `{file}` is a placeholder and will be replaced by the selected file's name.
 * Not every tool is available on all platforms / operating systems. Some might be installed _by default_, some can be added (first or third party), some won't be available or named differently.
 * Due to how `diff` works large files with a lot of changes might be difficult to read - and likely not helpful at all.
 * Custom tools or scripts can be useful to reduce the amount of data to diff, IOW avoid [GIGO](https://en.wikipedia.org/wiki/Garbage_in%2C_garbage_out).
