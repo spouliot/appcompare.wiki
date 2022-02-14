@@ -1,6 +1,6 @@
-If yu're curious about the content of your bundles then identification is
-key. Most of the time you'll already know what the files are, but if you
-don't then you can ask the tool to identify the file(s).
+If you are curious about the content of your bundles then identification
+is key. Most of the time you'll already know what the files are, but if
+you don't then you can ask the tool to identify the file(s).
 
 Behind the scene the tool is calling the `file` command to identify the
 file format.
