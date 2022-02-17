@@ -44,3 +44,22 @@ Notes:
 * Not every tool is available on all platforms / operating systems. Some might be installed _by default_, some can be added (first or third party), some won't be available or named differently.
 * Due to how `diff` works large files with a lot of changes might be difficult to read - and likely not helpful at all.
 * Custom tools or scripts can be useful to reduce the amount of data to diff, IOW avoid [GIGO](https://en.wikipedia.org/wiki/Garbage_in%2C_garbage_out).
+
+### non pre-installed tools
+
+* [cilout](https://www.nuget.org/packages/cilout/)
+* [ilspycmd](https://www.nuget.org/packages/ilspycmd/)
+
+### macOS specific notes
+
+#### `strings`
+
+The macOS version of `strings` does not support `--encoding` option and
+will miss the unicode UTF-16 encoded strings.
+
+You can use `brew install binutils` to get the GNU version of the
+`strings` tool. To avoid conflicting with the macOS version, it will
+be made available as `/opt/homebrew/opt/binutils/bin/strings`.
+
+This is important for .net assemblies since they uses 16bits unicode
+strings. Using `--encoding b` will show the unicode strings.
