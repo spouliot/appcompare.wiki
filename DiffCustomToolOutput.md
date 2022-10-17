@@ -30,8 +30,8 @@ browser to display it.
 |------------------------|---------------------------|-------------------------------|--------|--------------------------------------|
 | MachO executable       | `otool`                   | `-L {file}`                   | yes    | List linked libraries and frameworks |
 | MachO / ELF executable | `nm`                      | `-g {file}`                   | yes    | List global (exported) symbols       |
-| .net assemblies        | `cilout`                  | `assembly {file} references`  | no     | Decompile (to C#) .net assemblies    |
-| .net assemblies        | `cilout`                  | `assembly {file} definitions` | no     | Disassemble .net assemblies          |
+| .net assemblies        | `cilout`                  | `assembly {file} references`  | no     | List References    |
+| .net assemblies        | `cilout`                  | `assembly {file} definitions` | no     | List Definitions          |
 | .net assemblies        | `ilspycmd`                | `{file}`                      | no     | Decompile (to C#) .net assemblies    |
 | .net assemblies        | `ilspycmd`                | `-il {file}`                  | no     | Disassemble .net assemblies          |
 | Text                   | `cat`                     | `{file}`                      | no     | Display the contents of text file    |
